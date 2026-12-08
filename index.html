@@ -255,9 +255,9 @@ const store = {
   get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
   set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
 };
-if (localStorage.getItem("nb2:split") !== "2"){   // 문장 나누기를 고쳤을 때: 유튜브 자막을 새 방식으로 다시 받게
+if (localStorage.getItem("nb2:split") !== "3"){   // 문장 나누기를 고쳤을 때: 유튜브 자막을 새 방식으로 다시 받게
   Object.keys(localStorage).filter(k => k.startsWith("nb2:subs:yt-")).forEach(k => localStorage.removeItem(k));
-  localStorage.setItem("nb2:split", "2");
+  localStorage.setItem("nb2:split", "3");
 }
 const opt = Object.assign({rep:"1", gap:"0", rate:"1", cap:"e", font:"20", vol:100}, store.get("nb2:opt", {}));
 const saveOpt = () => store.set("nb2:opt", opt);
