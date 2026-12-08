@@ -255,8 +255,7 @@ async function openYouTube(u){
   if (cached){ say(""); $("#loadDrawer").classList.remove("open") }
   else { $("#pasteRow").style.display = "flex"; say("이 영상은 자막을 자동으로 못 읽었어요. 유튜브 스크립트를 붙여 넣어 주세요 ↑", true) }
 }
-// 유튜브 자막 자동으로: ① 저장소에 미리 넣어 둔 자막 ② 자막 함수(Netlify) ③ 이 컴퓨터의 쉐도잉 서버
-const SUBS_API = "https://sentence-box-subs.netlify.app/.netlify/functions/subs?v=";
+// 유튜브 자막 자동으로: ① 저장소에 미리 넣어 둔 자막(subs/<id>.json) ② 이 컴퓨터의 쉐도잉 서버(있을 때만)
 async function autoSubs(vid){
   const get = async (url, ms = 25000) => {
     const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
@@ -264,8 +263,6 @@ async function autoSubs(vid){
   };
   const pre = await get(`subs/${vid}.json`, 8000);
   if (pre?.sents?.length) return pre;
-  const api = await get(SUBS_API + vid);
-  if (api?.segs?.length) return {title: api.title, sents: toSentences(api.segs)};
   const local = await get("http://localhost:8790/subs/" + vid, 60000);
   if (local?.sents?.length) return local;
   return null;
