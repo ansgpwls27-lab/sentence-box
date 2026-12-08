@@ -145,6 +145,24 @@ input[type=range]::-webkit-slider-thumb{background:#fff;border:0;box-shadow:0 1p
 kbd{background:var(--btn);border-color:var(--line);color:var(--ink2);font-family:inherit}
 #msg{color:var(--ink2)}
 .drawer .lab{color:var(--mute);font-weight:600}
+
+/* 넓은 화면: 영상은 왼쪽, 자막 목록은 오른쪽에 화면 높이만큼 */
+@media (min-width:1200px){
+  body{padding:20px 16px}
+  .nb,.nb.big{width:min(1600px,100%);display:grid;grid-template-columns:minmax(0,1fr) var(--sw,440px);grid-template-rows:auto auto auto auto 1fr;column-gap:4px;height:calc(100vh - 40px)}
+  .nb.big{--sw:340px}
+  .nb>.top,.nb>.seekrow,.nb>.drawer,.nb>.status{grid-column:1}
+  .nb>.status{grid-row:5;align-self:end}
+  .nb>.subs{grid-column:2;grid-row:1 / span 5;height:auto;margin:12px 16px 0 6px}
+  .nb.caption{grid-template-columns:0 1fr}
+  .nb.caption>.subs{grid-column:1 / span 2}
+  .nb.caption>.top,.nb.caption>.seekrow{display:none}
+}
+
+.logo{display:flex;align-items:center}
+.soc{margin-left:auto;display:flex;gap:6px}
+.soc a{display:flex;opacity:.9;transition:transform .15s,opacity .15s}
+.soc a:hover{opacity:1;transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -152,7 +170,7 @@ kbd{background:var(--btn);border-color:var(--line);color:var(--ink2);font-family
   <div class="top">
     <div class="grip"></div>
     <div class="left">
-      <div class="logo">Sentence Box</div>
+      <div class="logo">Sentence Box<span class="soc"><a href="https://www.youtube.com/@stella_smalltalk" target="_blank" rel="noopener" title="YouTube @stella_smalltalk"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg></a><a id="insta" href="#" target="_blank" rel="noopener" title="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1" fill="#fff"/></svg></a></span></div>
       <div class="box screenbox">
         <h4>Screen</h4>
         <button class="sbtn on" data-scr="normal"><i>🎞</i>Normal Screen</button>
@@ -163,7 +181,7 @@ kbd{background:var(--btn);border-color:var(--line);color:var(--ink2);font-family
       </div>
     </div>
     <div class="center">
-      <div class="bar"><span id="fname">(null)</span><span id="clock">0:00/ 0:00</span></div>
+      <div class="bar"><span id="fname">영상을 열어 주세요</span><span id="clock">0:00/ 0:00</span></div>
       <div class="video" id="video">
         <div class="brand" id="brand">Sentence Box</div>
         <div id="ytbox" style="display:none"><div id="yt"></div></div>
@@ -454,7 +472,7 @@ function setSession(key, title, sents, info){
   const st = store.get("nb2:" + key, {});
   S = {key, title, sents, ko: st.ko && st.ko.length === sents.length ? st.ko : [],
        idx: Math.min(st.idx || 0, Math.max(0, sents.length - 1)), checked: new Set(), info};
-  $("#fname").textContent = title || "(null)";
+  $("#fname").textContent = title || "영상을 열어 주세요";
   if (info.type === "yt"){
     const rec = store.get("nb2:recent", []).filter(r => r.key !== key);
     rec.unshift({key, title, vid: info.vid}); store.set("nb2:recent", rec.slice(0, 8)); drawRecent();
