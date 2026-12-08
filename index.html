@@ -160,7 +160,12 @@ kbd{background:var(--btn);border-color:var(--line);color:var(--ink2);font-family
 }
 
 .logo{display:flex;align-items:center}
-.soc{margin-left:auto;display:flex;gap:6px}
+.sns{display:flex;flex-direction:column;align-items:flex-end;gap:4px;height:52px;justify-content:center}
+.snst{font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:.2px}
+.soc{display:flex;gap:6px;align-items:center}
+.soc .book{gap:4px;align-items:center;font-size:11.5px;font-weight:600;color:var(--ink2);text-decoration:none;border:1px solid var(--line);background:var(--btn);border-radius:999px;padding:2px 9px 2px 7px;height:22px}
+.soc .book:hover{color:var(--acc);border-color:var(--acc)}
+.right .listbox{margin-top:0}
 .soc a{display:flex;opacity:.9;transition:transform .15s,opacity .15s}
 .soc a:hover{opacity:1;transform:translateY(-1px)}
 </style>
@@ -170,7 +175,7 @@ kbd{background:var(--btn);border-color:var(--line);color:var(--ink2);font-family
   <div class="top">
     <div class="grip"></div>
     <div class="left">
-      <div class="logo">Sentence Box<span class="soc"><a href="https://www.youtube.com/@stella_smalltalk" target="_blank" rel="noopener" title="YouTube @stella_smalltalk"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg></a><a id="insta" href="#" target="_blank" rel="noopener" title="Instagram" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1" fill="#fff"/></svg></a></span></div>
+      <div class="logo">Sentence Box</div>
       <div class="box screenbox">
         <h4>Screen</h4>
         <button class="sbtn on" data-scr="normal"><i>🎞</i>Normal Screen</button>
@@ -190,6 +195,7 @@ kbd{background:var(--btn);border-color:var(--line);color:var(--ink2);font-family
       </div>
     </div>
     <div class="right">
+      <div class="sns"><div class="snst">스텔라쌤 SNS</div><span class="soc"><a href="https://www.youtube.com/@stella_smalltalk" target="_blank" rel="noopener" title="YouTube @stella_smalltalk"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#FF0000"/><path d="M10 8.6v6.8l5.8-3.4z" fill="#fff"/></svg></a><a id="insta" href="https://www.instagram.com/stella_actonenglish/" target="_blank" rel="noopener" title="Instagram @stella_actonenglish"><svg viewBox="0 0 24 24" width="20" height="20"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#ig)"/><rect x="6" y="6" width="12" height="12" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1" fill="#fff"/></svg></a><a class="book" href="https://www.yes24.com/product/goods/161531456" target="_blank" rel="noopener" title="스텔라쌤 책 (예스24)"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>책 바로가기</a></span></div>
       <div class="box listbox">
         <div>
           <button class="pill" id="listBtn" style="width:100%" title="불러오기 (L)">List</button>
